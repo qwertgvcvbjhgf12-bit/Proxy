@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Proxy</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+}
+
+#topbar {
+    display: flex;
+    padding: 10px;
+    background: #222;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+iframe {
+    width: 100%;
+    height: calc(100vh - 60px);
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+    <input id="url" placeholder="https://example.com">
+    <button onclick="go()">Go</button>
+</div>
+
+<iframe id="frame"></iframe>
+
+<script>
+function go() {
+    let url = document.getElementById("url").value.trim();
+
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+    }
+
+    // Replace with your own backend proxy URL.
+    document.getElementById("frame").src =
+        "/proxy?url=" + encodeURIComponent(url);
+}
+
+document.getElementById("url").addEventListener("keydown", e => {
+    if (e.key === "Enter") go();
+});
+</script>
+
+</body>
+</html>
